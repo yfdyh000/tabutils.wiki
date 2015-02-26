@@ -1,1 +1,0 @@
-[Morgan's explanation of faviconized tabs and pinned tabs](http://forums.mozillazine.org/viewtopic.php?p=10204751#p10204751)

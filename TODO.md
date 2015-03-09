@@ -6,6 +6,8 @@
 * Set the tabbar to left side and then to the top, does not take effect move to top immediately.
 * Vertical tab, the excess edges of curved tab in Fx29+.
 * Multi-line tabs, the pinned tab occupies a separate line.
+* Since Fx37b1, closing the last tab may reach to the Panorama view instead of got a blank tab. [Need be confirmed]
+* Since Fx37b1, DevTools and some buttons in menu may suddenly break. [Need be confirmed]
 
 # Milestone / Goal
 * Improvement the license marked of the project. **Note**: MPL 1.1 from ithinc (AMO page), MPL 2.0 from Tab Mix Plus. [MPL FAQ](https://www.mozilla.org/MPL/2.0/Revision-FAQ.html) 6th.
@@ -20,5 +22,4 @@
 * Undo icon white residue in dark theme, [#4](https://github.com/yfdyh000/tabutils/issues/4).
 * Troubleshooting the two warning about "Empty string passed to getElementById()".
 * Solve the `mutating the [[Prototype]] of an object will cause your code to run very slowly; instead create the object with the correct initial [[Prototype]] value using Object.create`.
-* Solve some `JavaScript 1.7's let expressions are deprecated` warning.
 * `arguments.callee` residual needs to be repaired, like [this](https://github.com/yfdyh000/tabutils/commit/355bb1ec2c170f7b473281ca4987301db6e481c9).

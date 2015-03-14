@@ -1,13 +1,15 @@
 # Known Problems
 * May shows the "Connecting..." on tabs label, [#6](https://github.com/yfdyh000/tabutils/issues/6), [ithinc@126](https://github.com/ithinc/tabutils/issues/126). Dev note: maybe related to _replaceLoadingTitle, seem not related to renameTab.
 * The extensions.tabutils.handleCtrlTab broken on Fx32+. Ref: Tab Mix Plus r1195 (008c5cf91d02) [Follow up bug [1008772](https://bugzilla.mozilla.org/show_bug.cgi?id=1008772) part.1] need transplant and pass compatibility tests (at least the Fx28 to latest Beta). **Dev note**: The patching are welcome, I am troubled for it so far.
+* extensions.tabutils.reuseBlank needs fixing. Dev note: usingPreloadedContent, and may more.
 
 ## Problems of needs to confirm / troubleshooting
-* Set the tabbar to left side and then to the top, does not take effect move to top immediately.
-* Vertical tab, the excess edges of curved tab in Fx29+.
-* Multi-line tabs, the pinned tab occupies a separate line.
+* Set the tabbar to left side and then to the top, does not take effect move to top immediately. [need refine]
+* Vertical tab, the excess edges of curved tab in Fx29+. [need refine]
+* Multi-line tabs, the pinned tab occupies a separate line. [#12](https://github.com/yfdyh000/tabutils/issues/12)
 * Since Fx37b1, closing the last tab may reach to the Panorama view instead of got a blank tab. [Need be confirmed]
 * Since Fx37b1, DevTools and some buttons in menu may suddenly break. [Need be confirmed]
+* https://github.com/yfdyh000/tabutils/issues/ & https://github.com/ithinc/tabutils/issues/.
 
 # Milestone / Goal
 * Improvement the license marked of the project. **Note**: MPL 1.1 from ithinc (AMO page), MPL 2.0 from Tab Mix Plus. [MPL FAQ](https://www.mozilla.org/MPL/2.0/Revision-FAQ.html) 6th.
@@ -23,3 +25,8 @@
 * Troubleshooting the two warning about "Empty string passed to getElementById()".
 * Solve the `mutating the [[Prototype]] of an object will cause your code to run very slowly; instead create the object with the correct initial [[Prototype]] value using Object.create`.
 * `arguments.callee` residual needs to be repaired, like [this](https://github.com/yfdyh000/tabutils/commit/355bb1ec2c170f7b473281ca4987301db6e481c9).
+
+## Enhancements (Goals)
+Allows the all tabs menu on tab bar, because the tab counter has not always show up.
+Sort tabs.
+Allows automatically unload unused tabs, and add manually unload tab menu.

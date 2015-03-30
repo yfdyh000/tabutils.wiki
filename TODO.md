@@ -9,7 +9,7 @@
 * Multi-line tabs, the pinned tab occupies a separate line. [#12](https://github.com/yfdyh000/tabutils/issues/12)
 * Since Fx37b1, closing the last tab may reach to the Panorama view instead of got a blank tab. [Need be confirmed]
 * Since Fx37b1, DevTools and some buttons in menu may suddenly break. [Need be confirmed]
-* https://github.com/yfdyh000/tabutils/issues/ & https://github.com/ithinc/tabutils/issues/.
+* https://github.com/yfdyh000/tabutils/issues/, https://github.com/ithinc/tabutils/issues/, https://github.com/phts/tabutils/issues.
 
 # Milestone / Goal
 * Improvement the license marked of the project. **Note**: MPL 1.1 from ithinc (AMO page), MPL 2.0 from Tab Mix Plus. [MPL FAQ](https://www.mozilla.org/MPL/2.0/Revision-FAQ.html) 6th.
@@ -18,15 +18,18 @@
 
 # Technical
 * Compatibility checks and fix for Full screen, vertical tab, etc, for Fx29+.
-* Checks and fixes for https://hg.mozilla.org/releases/mozilla-release/rev/1f5f1fe135b9 `Bug 865826 - Remove the browser.tabs.closeButtons pref`.
+* Recovery the "On tab bar/all tabs" and "On tab bar/pointed tab" options after 2015.03.30 [Pull 17](https://github.com/yfdyh000/tabutils/pull/17).
+* Check and consider patching from https://github.com/phts/tabutils.
+    * Consider merging the original 1.6pre21.
 
 ## Trivial
 * Undo icon white residue in dark theme, [#4](https://github.com/yfdyh000/tabutils/issues/4).
 * Troubleshooting the two warning about "Empty string passed to getElementById()".
 * Solve the `mutating the [[Prototype]] of an object will cause your code to run very slowly; instead create the object with the correct initial [[Prototype]] value using Object.create`.
-* `arguments.callee` residual needs to be repaired, like [this](https://github.com/yfdyh000/tabutils/commit/355bb1ec2c170f7b473281ca4987301db6e481c9).
+* `arguments.callee` residual needs to be repaired, like [this](https://github.com/yfdyh000/tabutils/commit/355bb1ec2c170f7b473281ca4987301db6e481c9). maybe `__defineGetter__("stack"`... can be reused, but `isCallerInList` and non-getName (get callee) is possible?
 
-## Enhancements (Goals)
-Allows the all tabs menu on tab bar, because the tab counter has not always show up.
-Sort tabs.
-Allows automatically unload unused tabs, and add manually unload tab menu.
+### Enhancements
+_(Feature requests by me, just a note)_
+* Sort tabs.
+* Allows the all tabs menu on tab bar, because the tab counter has not always show up.
+* Allows automatically unload unused tabs, and add manually unload tab menu.

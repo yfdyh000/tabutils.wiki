@@ -8,6 +8,9 @@
 * Multi-line tabs, the pinned tab occupies a separate line. [#12](https://github.com/yfdyh000/tabutils/issues/12)
 * Since Fx37b1, closing the last tab may reach to the Panorama view instead of got a blank tab. [Need be confirmed]
 * Since Fx37b1, DevTools and some buttons in menu may suddenly break. [Need be confirmed]
+* Since Fx37, tab may get stuck when [closing tab](https://github.com/ithinc/tabutils/issues/157), with [Classic Theme Restorer (Customize UI)](https://addons.mozilla.org/firefox/addon/classicthemerestorer/) 1.3.0.
+    * `NS_ERROR_FAILURE: Component returned failure code: 0x80004005 (NS_ERROR_FAILURE) [nsIWebProgress.removeProgressListener]`
+* Tab width bounce, when clicking to open a  pinned tab on PinnedTabsBar.
 * https://github.com/yfdyh000/tabutils/issues/, https://github.com/ithinc/tabutils/issues/, https://github.com/phts/tabutils/issues.
 
 # Milestone / Goal

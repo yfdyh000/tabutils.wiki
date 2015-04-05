@@ -1,7 +1,6 @@
 # Known Problems
 * May shows the "Connecting..." on tabs label, [#6](https://github.com/yfdyh000/tabutils/issues/6), [ithinc@126](https://github.com/ithinc/tabutils/issues/126). Dev note: maybe related to _replaceLoadingTitle, seem not related to renameTab.
 * The extensions.tabutils.handleCtrlTab broken on Fx32+. Ref: Tab Mix Plus r1195 (008c5cf91d02) [Follow up bug [1008772](https://bugzilla.mozilla.org/show_bug.cgi?id=1008772) part.1] need transplant and pass compatibility tests (at least the Fx28 to latest Beta). **Dev note**: The patching are welcome, I am troubled for it so far.
-* extensions.tabutils.reuseBlank needs fixing. Dev note: usingPreloadedContent, and may more.
 
 ## Problems of needs to confirm / troubleshooting
 * Set the tabbar to left side and then to the top, does not take effect move to top immediately. [need refine]

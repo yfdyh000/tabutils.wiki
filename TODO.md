@@ -1,6 +1,11 @@
 # Known Problems
 * May shows the "Connecting..." on tabs label, [#6](https://github.com/yfdyh000/tabutils/issues/6), [ithinc@126](https://github.com/ithinc/tabutils/issues/126). Dev note: maybe related to _replaceLoadingTitle, seem not related to renameTab.
 * The extensions.tabutils.handleCtrlTab broken on Fx32+. Ref: Tab Mix Plus r1195 (008c5cf91d02) [Follow up bug [1008772](https://bugzilla.mozilla.org/show_bug.cgi?id=1008772) part.1] need transplant and pass compatibility tests (at least the Fx28 to latest Beta). **Dev note**: The patching are welcome, I am troubled for it so far.
+* extensions.tabutils.removeUnintentionalBlank needs fixing with promptForSaveToFile in Fx37 and Fx38
+    * promptForSaveToFile   promptForSaveToFileAsync
+    * NS_ERROR_NOT_AVAILABLE: Async version must be used nsHelperAppDlg.js:209:0
+    * https://hg.mozilla.org/releases/mozilla-aurora/diff/120b108aa176/toolkit/mozapps/downloads/DownloadLastDir.jsm
+
 
 ## Problems of needs to confirm / troubleshooting
 * Set the tabbar to left side and then to the top, does not take effect move to top immediately. [need refine]
@@ -8,9 +13,14 @@
 * Multi-line tabs, the pinned tab occupies a separate line. [#12](https://github.com/yfdyh000/tabutils/issues/12)
 * Since Fx37b1, closing the last tab may reach to the Panorama view instead of got a blank tab. [Need be confirmed]
 * Since Fx37b1, DevTools and some buttons in menu may suddenly break. [Need be confirmed]
-* Since Fx37, tab may get stuck when [closing tab](https://github.com/ithinc/tabutils/issues/157), with [Classic Theme Restorer (Customize UI)](https://addons.mozilla.org/firefox/addon/classicthemerestorer/) 1.3.0.
+* Since Fx37, tab may get stuck when [closing tab](https://github.com/ithinc/tabutils/issues/157), with [Classic Theme Restorer (Customize UI)](https://addons.mozilla.org/firefox/addon/classicthemerestorer/) 1.3.0 or `extensions.tabutils.reuseBlank`=4.
+    * TypeError: aTab.linkedBrowser is null tabutils.js:1424:0
     * `NS_ERROR_FAILURE: Component returned failure code: 0x80004005 (NS_ERROR_FAILURE) [nsIWebProgress.removeProgressListener]`
-* Tab width bounce, when clicking to open a  pinned tab on PinnedTabsBar.
+    * `TypeError: this.mTabs[this.browsers.indexOf(...)] is undefined`
+        * `if (isBlankPageURL(aTab.linkedBrowser.currentURI.spec))`
+    * `TypeError: filter is undefined`
+        * dev note: fixing tabutils.addEventListener(gBrowser.mTabContainer, 'TabClose'
+* Tab width bounce, when clicking to open a pinned tab on PinnedTabsBar.
 * https://github.com/yfdyh000/tabutils/issues/, https://github.com/ithinc/tabutils/issues/, https://github.com/phts/tabutils/issues.
 
 # Milestone / Goal

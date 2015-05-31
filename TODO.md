@@ -39,6 +39,12 @@
 * Troubleshooting the two warning about "Empty string passed to getElementById()".
 * Solve the `mutating the [[Prototype]] of an object will cause your code to run very slowly; instead create the object with the correct initial [[Prototype]] value using Object.create`.
 * `arguments.callee` residual needs to be repaired, like [this](https://github.com/yfdyh000/tabutils/commit/355bb1ec2c170f7b473281ca4987301db6e481c9). maybe `__defineGetter__("stack"`... can be reused, but `isCallerInList` and non-getName (get callee) is possible?
+* https://github.com/yfdyh000/tabutils/issues/29
+* `TypeError: tabContainer.tabbrowser is undefined` when mouse hover on PinnedTabsBar.
+    * `<method name="_mouseenter">`
+    * `let tabContainer = this.parentNode;`
+    * `let visibleTabs = tabContainer.tabbrowser.visibleTabs;`
+
 
 ### Enhancements
 _(Feature requests by me, just a note)_
